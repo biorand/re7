@@ -1,6 +1,6 @@
 # Not a Hero and End of Zoe integration plan
 
-Status: Proposed
+Status: Proposed; isolated weapon experiments implemented, none certified
 Last updated: 2026-10-09 (documentation review; native evidence remains dated 2026-08-25)
 
 ## Purpose
@@ -13,6 +13,7 @@ This plan builds on:
 
 - [Notes.MD](Notes.MD), especially the DLC integration and recipe notes.
 - [DLCIntegrationEvidence.MD](DLCIntegrationEvidence.MD), containing the binary-specific IDA evidence behind this plan.
+- [DLC weapon investigation](weapons/dlc_weapons.md), containing the source catalog, current lab boundary, live observations, and remaining AMG-Dual/player-system work.
 - Local research notes `.analysis/knowledge/DLCAndModes.MD`, `.analysis/knowledge/ItemsInventoryRecipes.MD`, and `.analysis/dlc-enemy-integration-findings.md`. These ignored files are not included in a fresh checkout; the checked-in evidence appendix records the native findings used here.
 - The earlier `origin/dlc/enemies` implementation and its runtime experiments, including commit `1093b7c` (`Working Mama Mold`).
 
