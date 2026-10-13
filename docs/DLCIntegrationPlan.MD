@@ -39,7 +39,7 @@ Only certified content should enter normal randomization pools. Discovered or ex
 
 The placement generator can see DLC scenes: the current placement data contains 203 Not a Hero placements and 182 End of Zoe placements. The item definition generator, however, scans only `natives/stm/prefab/item/`, and the weapon definition generator still has a `TODO DLCs` marker. As a result, placement discovery and usable item definitions disagree before runtime integration begins.
 
-The current item data contains no Not a Hero or End of Zoe definitions. The weapon data likewise contains no CH8/CH9 weapon definitions, but does include Birthday blasters as well as campaign weapons. A metadata entry alone does not make a weapon eligible for campaign randomization; `ItemRandomizer` explicitly excludes the three blasters from its gun pool.
+The generated JSON item and weapon data contains no Not a Hero or End of Zoe definitions. The weapon JSON does include Birthday blasters as well as campaign weapons; `ItemRandomizer` explicitly excludes the three blasters from its gun pool. Separately, `DlcCampaignWeapons` registers four experimental campaign candidates from the fourteen source identities in `DlcWeaponCatalog`, reusing the campaign M21 weapon definition for Joe's M21 alias. Their opt-in integration and remaining certification gaps are documented in the [DLC weapon investigation](weapons/dlc_weapons.md); these additions do not complete general CH8/CH9 content discovery.
 
 ### DLC assets are scene-mounted, not merely referenced
 
