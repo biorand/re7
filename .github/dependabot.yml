@@ -3,10 +3,8 @@ version: 2
 updates:
   - package-ecosystem: "nuget"
     directories:
-      - "/src/Biohazard.BioRand.RE7"
-      - "/src/Biohazard.BioRand.RE7.Benchmarks"
-      - "/src/Biohazard.BioRand.RE7.DataGen"
-      - "/src/Biohazard.BioRand.RE7.Tests"
+      - "/src/BioRand.RE7"
+      - "/test/BioRand.RE7.Tests"
       - "/src/biorand-re7"
     target-branch: "master"
     schedule:

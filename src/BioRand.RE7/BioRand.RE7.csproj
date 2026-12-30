@@ -1,0 +1,31 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <RootNamespace>BioRand.RE7</RootNamespace>
+        <Nullable>enable</Nullable>
+        <DefineConstants>$(DefineConstants);ENABLE_BETA_FEATURES</DefineConstants>
+        <PlatformTarget>x64</PlatformTarget>
+        <ReeutilsProjectPath>..\reeutils\src\IntelOrca.Biohazard.REE\IntelOrca.Biohazard.REE.csproj</ReeutilsProjectPath>
+        <UseReeutilsProjectReference
+            Condition="'$(UseReeutilsProjectReference)' == '' and Exists('$(ReeutilsProjectPath)')">
+            true
+        </UseReeutilsProjectReference>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="IntelOrca.Biohazard.BioRand.Common" Version="1.6.5" />
+        <PackageReference Include="IntelOrca.Biohazard.BioRand.REE" Version="1.6.4" />
+        <PackageReference Include="IntelOrca.Biohazard.REE" Version="1.7.0"
+                          Condition="'$(UseReeutilsProjectReference)' != 'true'" />
+        <PackageReference Include="RectangleBinPacking" Version="1.0.2" />
+        <PackageReference Include="ZstdSharp.Port" Version="0.8.7" />
+    </ItemGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="BioRand.RE7.Tests" />
+    </ItemGroup>
+    <ItemGroup>
+        <EmbeddedResource Include="data/**/*" WithCulture="false" />
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="$(ReeutilsProjectPath)" Condition="'$(UseReeutilsProjectReference)' == 'true'" />
+    </ItemGroup>
+</Project>

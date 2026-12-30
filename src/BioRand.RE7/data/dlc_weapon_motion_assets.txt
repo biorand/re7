@@ -1,0 +1,3 @@
+natives/stm/animation/player/pl0000/pl0000.motbank.3
+natives/stm/ch8/animation/player/pl1000/pl1000.motbank.3
+natives/stm/ch9/animation/player/pl9000/pl9000.motbank.3

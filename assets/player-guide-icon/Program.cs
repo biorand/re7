@@ -1,8 +1,12 @@
+#:package BCnEncoder.Net@2.2.1
+#:package IntelOrca.Biohazard.REE@1.5.3
+#:property PublishAot=false
+
 using BCnEncoder.Encoder;
 using BCnEncoder.Shared;
 using IntelOrca.Biohazard.REE.Graphics;
 
-// dotnet run --project assets/player-guide-icon -- <original ui0101_01_iam.tex.35> <output.tex.35>
+// dotnet run assets/player-guide-icon/Program.cs -- <original ui0101_01_iam.tex.35> <output.tex.35>
 // Replace only Mia's email tile (80,80)-(160,160); do not recompress neighboring icons.
 if (args.Length != 2) throw new ArgumentException("Expected original atlas path and output path.");
 var atlas = File.ReadAllBytes(args[0]);
