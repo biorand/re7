@@ -1,9 +1,3 @@
-# Deployment for hostorca: describes the service, not the instance.
-#
-# The agent connects to a BioRand API and waits for randomizers to generate.
-# The endpoint, the client ID and secret of its app, input data files and the
-# beta flag are instance values: they arrive from the environment, never from this file.
-# AGENT_KEY is the old API key, only used while there is no client ID and secret.
 services:
   agent:
     build:
@@ -11,9 +5,7 @@ services:
     command: sh -c 'exec biorand-re7 agent "$$AGENT_ENDPOINT" -k "$$AGENT_KEY" -i "$$AGENT_DATA" $$AGENT_BETA'
     environment:
       AGENT_ENDPOINT: ${AGENT_ENDPOINT}
-      AGENT_KEY: ${AGENT_KEY:-}
-      BIORAND_CLIENT_ID: ${AGENT_CLIENT_ID:-}
-      BIORAND_CLIENT_SECRET: ${AGENT_CLIENT_SECRET:-}
+      AGENT_KEY: ${AGENT_KEY}
       AGENT_DATA: ${AGENT_DATA}
       AGENT_BETA: ${AGENT_BETA:-}
     volumes:

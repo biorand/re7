@@ -2,7 +2,7 @@
   "profiles": {
     "generate": {
       "commandName": "Project",
-      "commandLineArgs": "generate -s random -o ..\\..\\out\\biorand-re7.pak"
+      "commandLineArgs": "generate -s 35825 -o ..\\..\\out\\biorand-re7.pak"
     },
     "update": {
       "commandName": "Project",

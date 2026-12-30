@@ -1,0 +1,805 @@
+{
+  "Phases": {
+    "Any": 0,
+    "GuestHouseAfterBoltCutters": 1,
+    "GuestHouseAfterAxeFight": 2,
+    "GuestHouseAttic": 3,
+    "Garage": 6,
+    "MainHouseEast": 8,
+    "OldHouseAfterStonePuzzle": 11,
+    "OldHouseAfterCrank": 12,
+    "OldHouseAfterCrow": 13,
+    "OldHouseAfterLantern": 14,
+    "SnakeRooms": 15,
+    "LucasPuzzle": 18,
+    "BoatHouse": 19,
+    "ShipAfterLugWrench": 21,
+    "ShipAfterCorrosive": 22
+  },
+  "KeyItems": [
+    {
+      "Id": "ChainCutter",
+      "Chapter": 1,
+      "Bit": 13,
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "PL_ChainCutterGet", "Guid": "889fd052-4339-4fb4-920c-a6ac99eb6fd7", "Value": true }
+      ]
+    },
+    {
+      "Id": "Fuse",
+      "Chapter": 1,
+      "Bit": 14,
+      "EarliestSafePhase": "GuestHouseAfterAxeFight",
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "c01_Main_FuseGet", "Guid": "f7486e9b-8924-494c-9738-c26fa3c2e055", "Value": true }
+      ]
+    },
+    {
+      "Id": "HandAxe",
+      "Chapter": 1,
+      "Bit": 15,
+      "Priority": 20,
+      "EarliestSafePhase": "GuestHouseAfterBoltCutters",
+      "PreservedVanilla": true
+    },
+    {
+      "Id": "FloorDoorKey",
+      "Chapter": 3,
+      "Bit": 16,
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "c03_1_Main_GetFloorDoorKey", "Guid": "024d7582-3a98-4587-9b4f-a4dc47cd2cb4", "Value": true }
+      ]
+    },
+    {
+      "Id": "3CrestKeyB",
+      "Chapter": 3,
+      "Bit": 0,
+      "Priority": 90
+    },
+    {
+      "Id": "3CrestKeyA",
+      "Chapter": 3,
+      "Bit": 1,
+      "Priority": 110
+    },
+    {
+      "Id": "3CrestKeyC",
+      "Chapter": 3,
+      "Bit": 19,
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "c03_2_Main_GetCrestInFreezerRoom", "Guid": "ed2860cf-2569-4045-96c8-ba01e0fcfed8", "Value": true }
+      ]
+    },
+    {
+      "Id": "Battery",
+      "Chapter": 3,
+      "Bit": 2
+    },
+    {
+      "Id": "EntranceHallKey",
+      "Chapter": 3,
+      "Bit": 17,
+      "EarliestSafePhase": "Garage",
+      "PreservedVanilla": true
+    },
+    {
+      "Id": "PendulumClock",
+      "Chapter": 3,
+      "Bit": 18
+    },
+    {
+      "Id": "MorgueKey",
+      "Chapter": 3,
+      "Bit": 3,
+      "Priority": 130
+    },
+    {
+      "Id": "WorkroomKey",
+      "Chapter": 3,
+      "Bit": 20,
+      "EarliestSafePhase": "MainHouseEast",
+      "UnsafeRelocatedFlag": {
+        "Name": "c03_2_Main_OpenTrayInWorkshopKey",
+        "Guid": "b3096800-d600-4015-b934-63d671b597a9"
+      }
+    },
+    {
+      "Id": "MasterKey",
+      "Chapter": 3,
+      "Bit": 4,
+      "EarliestSafePhase": "OldHouseAfterLantern",
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "c03_4_Main_SnakeKeyGet", "Guid": "3ceeead9-da86-48c2-89ed-73edeab7fdbf", "Value": true }
+      ]
+    },
+    {
+      "Id": "TalismanKey",
+      "Chapter": 3,
+      "Bit": 5,
+      "EarliestSafePhase": "OldHouseAfterCrank",
+      "LevelFsmFlags": [
+        { "Name": "c03_3_Main_TalismanKeyGet", "Guid": "6ed99e11-2047-4236-84a0-6457c7a3b1c9", "Value": true }
+      ]
+    },
+    {
+      "Id": "Crank",
+      "Chapter": 3,
+      "Bit": 21,
+      "EarliestSafePhase": "OldHouseAfterStonePuzzle",
+      "LevelFsmFlags": [
+        { "Name": "c03_3_Main_GetCrank", "Guid": "e4ef4f89-4d98-4d81-86a0-8ea640eac4dc", "Value": true }
+      ]
+    },
+    {
+      "Id": "SilhouettePazzlePieceOldHouse",
+      "Chapter": 3,
+      "Bit": 22,
+      "LevelFsmFlags": [
+        {
+          "Name": "c03_3_Main_EnterMiaCapturedRoom",
+          "Guid": "17e5af29-0cab-4e3c-a78d-71ee87798b6c",
+          "Value": true,
+          "Source": "NativeTriggerOnly"
+        }
+      ]
+    },
+    {
+      "Id": "SerumMaterialA",
+      "Chapter": 3,
+      "Bit": 23,
+      "EarliestSafePhase": "OldHouseAfterLantern",
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "c03_3_Main_GetEvlineArm", "Guid": "e4b4b42e-ecfc-415e-a713-e1a3604af371", "Value": true }
+      ]
+    },
+    {
+      "Id": "Lantern",
+      "Chapter": 3,
+      "Bit": 24,
+      "EarliestSafePhase": "OldHouseAfterCrow",
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "c03_3_Main_GetLantern", "Guid": "acb7e0bd-e123-4a57-8a0b-1bf77087e856", "Value": true }
+      ]
+    },
+    {
+      "Id": "LucasCardKey",
+      "Chapter": 3,
+      "Bit": 25,
+      "EarliestSafePhase": "SnakeRooms",
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "c03_4A_Main_LucasCardKeyGet_InLoft", "Guid": "b5532ea8-facb-428d-bf61-ea3e66d373dd", "Value": true }
+      ]
+    },
+    {
+      "Id": "LucasCardKey2",
+      "Chapter": 3,
+      "Bit": 26,
+      "EarliestSafePhase": "SnakeRooms",
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "c03_4B_Main_LucasCardKeyGet_InWorkRoom", "Guid": "b9f9b409-c6b8-4142-9697-c70f24a7c15b", "Value": true }
+      ]
+    },
+    {
+      "Id": "SerumMaterialB",
+      "Chapter": 3,
+      "Bit": 27,
+      "EarliestSafePhase": "LucasPuzzle",
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "c03_objective_EvlineFace_Get", "Guid": "21411c8c-2b95-418e-8efa-8bf79bae4ae5", "Value": true }
+      ]
+    },
+    {
+      "Id": "SerumComplete",
+      "Chapter": 3,
+      "Bit": 28,
+      "Count": 2,
+      "EarliestSafePhase": "BoatHouse",
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "c03_5_Main_GetKesseiEventEnd", "Guid": "2f3f5ec1-c595-4078-a686-118a5a8d1a8f", "Value": true }
+      ]
+    },
+    {
+      "Id": "Candle_Lighted",
+      "Chapter": 3,
+      "Bit": 29,
+      "Priority": 20,
+      "EarliestSafePhase": "LucasPuzzle",
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "c03_4_Main_PazzleRoom_CandleOn", "Guid": "e8f18a82-943a-41dd-977b-f1d729499dee", "Value": true }
+      ]
+    },
+    {
+      "Id": "EvCable",
+      "Chapter": 4,
+      "Bit": 6,
+      "EarliestSafePhase": "ShipAfterCorrosive",
+      "LevelFsmFlags": [
+        { "Name": "c04_objective_ElevatorCableGetInventory", "Guid": "8dc1c235-4ffc-4894-bd45-ae1cf2e5fba2", "Value": true }
+      ]
+    },
+    {
+      "Id": "FuseCh4",
+      "Chapter": 4,
+      "Bit": 7,
+      "EarliestSafePhase": "ShipAfterLugWrench",
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "c04_objective_ElevatorFuseGetInventory", "Guid": "c7004b40-85bc-4d0a-a274-05d771d581ab", "Value": true }
+      ]
+    },
+    {
+      "Id": "EvOpener",
+      "Chapter": 4,
+      "Bit": 8
+    },
+    {
+      "Id": "SpareKey",
+      "Chapter": 4,
+      "Bit": 9,
+      "Count": 5
+    },
+    {
+      "Id": "SerumTypeE",
+      "Chapter": 4,
+      "Bit": 10,
+      "PreservedVanilla": true,
+      "LevelFsmFlags": [
+        { "Name": "c04_objective_EnecrotoxinGet", "Guid": "a787b236-b098-4b69-93b2-6df65c97bbe6", "Value": true }
+      ]
+    },
+    {
+      "Id": "EthanCarKey",
+      "Chapter": 3,
+      "Bit": 11,
+      "Priority": 80
+    },
+    {
+      "Id": "SilhouettePazzlePiece",
+      "Chapter": 3,
+      "Bit": 12,
+      "Priority": 80,
+      "LevelFsmFlags": [
+        { "Name": "c03_2_Main_GetPazzleObject", "Guid": "e165ff7a-0829-4edc-8c34-68a01a1ff3b2", "Value": true }
+      ]
+    }
+  ],
+  "MaskGroups": {
+    "MainHouseCarry": [
+      "3CrestKeyB",
+      "3CrestKeyA",
+      "Battery"
+    ],
+    "MainHouseBeforeHatch": [
+      "3CrestKeyB",
+      "3CrestKeyA",
+      "Battery",
+      "MorgueKey",
+      "EthanCarKey",
+      "SilhouettePazzlePiece",
+      "FloorDoorKey",
+      "3CrestKeyC",
+      "SilhouettePazzlePieceOldHouse",
+      "SerumMaterialB"
+    ],
+    "MainHouseAfterGarage": [
+      "3CrestKeyB",
+      "3CrestKeyA",
+      "Battery",
+      "MorgueKey",
+      "SilhouettePazzlePiece",
+      "3CrestKeyC",
+      "SilhouettePazzlePieceOldHouse",
+      "SerumMaterialB",
+      "PendulumClock"
+    ],
+    "MainHouseEast": [
+      "3CrestKeyB",
+      "3CrestKeyA",
+      "Battery",
+      "3CrestKeyC",
+      "WorkroomKey",
+      "SilhouettePazzlePieceOldHouse",
+      "SerumMaterialB"
+    ],
+    "DissectionRoom": [
+      "3CrestKeyB",
+      "3CrestKeyA",
+      "3CrestKeyC",
+      "Battery",
+      "SilhouettePazzlePieceOldHouse",
+      "SerumMaterialB"
+    ],
+    "OldHouseBeforeCrow": [
+      "SilhouettePazzlePieceOldHouse",
+      "Battery",
+      "SerumMaterialB"
+    ],
+    "OldHouseAfterStone": [
+      "Crank",
+      "Battery",
+      "SerumMaterialB"
+    ],
+    "OldHouseAfterCrank": [
+      "TalismanKey",
+      "Battery",
+      "SerumMaterialB"
+    ],
+    "OldHouseAfterCrow": [
+      "Lantern",
+      "Battery",
+      "SerumMaterialB"
+    ],
+    "OldHouseAfterLantern": [
+      "SerumMaterialA",
+      "MasterKey",
+      "Battery",
+      "SerumMaterialB"
+    ],
+    "SnakeKeyReward": [
+      "MasterKey",
+      "Battery",
+      "SerumMaterialB"
+    ],
+    "KeycardSetup": [
+      "Battery",
+      "SerumMaterialB",
+      "LucasCardKey",
+      "LucasCardKey2"
+    ],
+    "LucasBeforePuzzle": [
+      "Battery",
+      "SerumMaterialB"
+    ],
+    "LucasAfterPuzzle": [
+      "SerumMaterialB"
+    ],
+    "ShipBeforeWrench": [
+      "EvOpener",
+      "SpareKey"
+    ],
+    "ShipAfterWrench": [
+      "FuseCh4",
+      "SpareKey"
+    ],
+    "ShipAfterCorrosive": [
+      "EvCable",
+      "FuseCh4"
+    ]
+  },
+  "Rooms": [
+    { "Id": "guest-house-before-bolt-cutters", "Label": "Guest House before Mia cell chain", "Row": 0, "Column": 0 },
+    { "Id": "guest-house-after-bolt-cutters", "Label": "Guest House after Bolt Cutters", "Row": 1, "Column": 0 },
+    { "Id": "guest-house-after-axe-fight", "Label": "Guest House after Mia axe fight", "Row": 2, "Column": 0 },
+    { "Id": "guest-house-attic", "Label": "Guest House attic route", "Row": 3, "Column": 0 },
+    { "Id": "main-house-before-hatch", "Label": "Main House west side before hatch", "Row": 4, "Column": 0, "DistributionArea": "main-house-start" },
+    { "Id": "main-house-before-garage", "Label": "Main House west side before garage", "Row": 5, "Column": 0, "DistributionArea": "main-house-start" },
+    { "Id": "garage", "Label": "Garage car fight", "Row": 6, "Column": 0 },
+    { "Id": "main-house-before-shadow-puzzle", "Label": "Main House after garage before shadow puzzle", "Row": 7, "Column": 0 },
+    { "Id": "main-house-clock-reward", "Label": "Main House clock-pendulum reward", "Row": 7, "Column": 1 },
+    { "Id": "main-house-east", "Label": "Main House east side and processing area", "Row": 8, "Column": 0 },
+    { "Id": "scorpion-rooms", "Label": "Main House scorpion-key rooms", "Row": 6, "Column": 2 },
+    { "Id": "dissection-room", "Label": "Main House dissection room route", "Row": 9, "Column": 1 },
+    { "Id": "yard", "Label": "Yard and trailer", "Row": 9, "Column": 0 },
+    { "Id": "old-house-before-stone-puzzle", "Label": "Old House before Stone Statuette shadow puzzle", "Row": 10, "Column": 0 },
+    { "Id": "old-house-after-stone-puzzle", "Label": "Old House after Stone Statuette shadow puzzle", "Row": 11, "Column": 0 },
+    { "Id": "old-house-after-crank", "Label": "Old House after Crank bridges", "Row": 12, "Column": 0 },
+    { "Id": "old-house-after-crow", "Label": "Old House after Crow Key door and Green House", "Row": 13, "Column": 0 },
+    { "Id": "old-house-after-lantern", "Label": "Old House after Lantern door", "Row": 14, "Column": 0 },
+    { "Id": "snake-rooms", "Label": "Snake-key rooms and keycard setup", "Row": 15, "Column": 0 },
+    { "Id": "testing-area", "Label": "Testing Area before barn", "Row": 16, "Column": 0 },
+    { "Id": "barn", "Label": "Testing Area barn before battery socket", "Row": 17, "Column": 0 },
+    { "Id": "lucas-puzzle", "Label": "Testing Area Lucas puzzle and control room", "Row": 18, "Column": 0 },
+    { "Id": "boat-house", "Label": "Boat House before serum use", "Row": 19, "Column": 0 },
+    { "Id": "ship", "Label": "Wrecked Ship before elevator hatch", "Row": 20, "Column": 0 },
+    { "Id": "ship-after-lug-wrench", "Label": "Wrecked Ship after Lug Wrench", "Row": 21, "Column": 0 },
+    { "Id": "ship-after-corrosive", "Label": "Wrecked Ship after Corrosive access", "Row": 22, "Column": 0 },
+    { "Id": "ship-exit", "Label": "Wrecked Ship elevator repaired", "Row": 23, "Column": 0 },
+    { "Id": "salt-mine", "Label": "Swamp and Salt Mine before E-Necrotoxin", "Row": 24, "Column": 0 },
+    { "Id": "finale", "Label": "Final E-Necrotoxin use", "Row": 25, "Column": 0 }
+  ],
+  "Edges": [
+    { "Source": "guest-house-before-bolt-cutters", "Target": "guest-house-after-bolt-cutters", "Keys": ["ChainCutter"] },
+    { "Source": "guest-house-after-bolt-cutters", "Target": "guest-house-after-axe-fight", "Keys": ["HandAxe"] },
+    { "Source": "guest-house-after-axe-fight", "Target": "guest-house-attic", "Keys": ["Fuse"] },
+    { "Source": "guest-house-attic", "Target": "main-house-before-hatch", "NoReturn": true },
+    { "Source": "main-house-before-hatch", "Target": "main-house-before-garage", "Keys": ["FloorDoorKey"] },
+    { "Source": "main-house-before-garage", "Target": "garage", "Keys": ["EthanCarKey"] },
+    { "Source": "main-house-before-shadow-puzzle", "Target": "scorpion-rooms", "Keys": ["MorgueKey"] },
+    { "Source": "garage", "Target": "main-house-before-shadow-puzzle", "Keys": ["EntranceHallKey"] },
+    { "Source": "main-house-before-shadow-puzzle", "Target": "main-house-clock-reward", "Keys": ["PendulumClock"] },
+    { "Source": "main-house-before-shadow-puzzle", "Target": "main-house-east", "Keys": ["SilhouettePazzlePiece"] },
+    { "Source": "main-house-east", "Target": "dissection-room", "Keys": ["WorkroomKey"] },
+    { "Source": "main-house-east", "Target": "yard", "Keys": ["3CrestKeyB", "3CrestKeyA", "3CrestKeyC"] },
+    { "Source": "yard", "Target": "old-house-before-stone-puzzle" },
+    { "Source": "old-house-before-stone-puzzle", "Target": "old-house-after-stone-puzzle", "Keys": ["SilhouettePazzlePieceOldHouse"] },
+    { "Source": "old-house-after-stone-puzzle", "Target": "old-house-after-crank", "Keys": ["Crank"] },
+    { "Source": "old-house-after-crank", "Target": "old-house-after-crow", "Keys": ["TalismanKey"] },
+    { "Source": "old-house-after-crow", "Target": "old-house-after-lantern", "Keys": ["Lantern"] },
+    { "Source": "old-house-after-lantern", "Target": "snake-rooms", "Keys": ["MasterKey", "SerumMaterialA"] },
+    { "Source": "snake-rooms", "Target": "testing-area", "Keys": ["LucasCardKey", "LucasCardKey2"] },
+    { "Source": "testing-area", "Target": "barn" },
+    { "Source": "barn", "Target": "lucas-puzzle", "Keys": ["Battery"] },
+    { "Source": "lucas-puzzle", "Target": "boat-house", "Keys": ["Candle_Lighted"] },
+    { "Source": "boat-house", "Target": "ship", "Keys": ["SerumComplete", "SerumMaterialA", "SerumMaterialB"], "NoReturn": true },
+    { "Source": "ship", "Target": "ship-after-lug-wrench", "Keys": ["EvOpener"] },
+    { "Source": "ship-after-lug-wrench", "Target": "ship-after-corrosive", "Keys": ["SpareKey"] },
+    { "Source": "ship-after-corrosive", "Target": "ship-exit", "Keys": ["EvCable", "EvOpener", "FuseCh4"] },
+    { "Source": "ship-exit", "Target": "salt-mine", "NoReturn": true },
+    { "Source": "salt-mine", "Target": "finale", "Keys": ["SerumTypeE"] }
+  ],
+  "UnsafeTargets": [
+    { "Guids": ["8bc66e64-5444-4fc1-9dff-22492ba794e8", "12d42d0d-fd9b-404f-91d8-53d56f6f57e6"] },
+    { "Guids": ["b1548f47-609a-0190-3976-50b2aeafd6b6", "abb03a3a-a10b-4dca-9385-6274ca2e004a", "5e6490f0-17f6-0ba5-1fdb-5d70e2ac3b2b"] },
+    { "Guids": ["301caf06-67b8-0645-11a1-faadce741e7d"], "SceneContainsAny": ["c03_rightareab1ffreezer"] },
+    { "Guids": ["05606c7e-3669-497e-8196-561faefb95e5"], "SceneContainsAny": ["c03_leftarea1fpuzzleroom1"] },
+    { "SceneContainsAny": ["c03_mainhouse2fkids02"] }
+  ],
+  "TargetClassifications": [
+    {
+      "Chapter": 1,
+      "Match": {
+        "Guids": ["b116eb16-c4c5-4d43-8901-044ec9dccbcf"],
+        "SceneContainsAny": ["c01_corridor01"]
+      },
+      "RoomId": "guest-house-after-axe-fight",
+      "AllowedKeys": ["Fuse"],
+      "RegionName": "Guest House after Mia axe fight"
+    },
+    {
+      "Chapter": 1,
+      "Match": { "SceneContainsAny": ["c01_3f", "/leveldesign/itemset/chapter1/", "c01_bathroom", "c01_2f", "c01_kitchen", "c01_living", "c01_corridor01", "c01_corridor02", "c01_b1c", "c01_b1g", "c01_b1h", "c01_b1i"] },
+      "Exclude": true
+    },
+    {
+      "Chapter": 1,
+      "Match": { "SceneContainsAny": ["c01_b1j", "c01_corridor03", "c01_storeroom"] },
+      "RoomId": "guest-house-after-bolt-cutters",
+      "AllowedKeys": ["HandAxe"],
+      "RegionName": "Guest House after Bolt Cutters"
+    },
+    {
+      "Chapter": 1,
+      "Match": { "SceneContainsAny": ["c01_b1a", "c01_b1b", "c01_b1d", "c01_b1e"] },
+      "RoomId": "guest-house-before-bolt-cutters",
+      "AllowedKeys": ["ChainCutter"],
+      "RegionName": "Guest House before Mia cell chain"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["c03_boat1fbridge02"] },
+      "Exclude": true
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["/leveldesign/itemset/chapter3/boatshed/", "c03_boat", "c03_gardenareaboat"] },
+      "RoomId": "boat-house",
+      "AllowedKeys": ["SerumComplete", "SerumMaterialA", "SerumMaterialB"],
+      "RegionName": "Boat House before serum use"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["c03_leftarea1fmonitorroom", "c03_leftarea1fpuzzleroom"] },
+      "RoomId": "lucas-puzzle",
+      "AllowedMaskGroup": "LucasAfterPuzzle",
+      "RegionName": "Testing Area Lucas puzzle and control room"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["/leveldesign/itemset/chapter3/cowshed/", "c03_cowshed"] },
+      "RoomId": "barn",
+      "AllowedMaskGroup": "LucasBeforePuzzle",
+      "RegionName": "Testing Area barn before battery socket"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["/leveldesign/itemset/chapter3/leftarea/", "c03_leftarea"] },
+      "RoomId": "testing-area",
+      "AllowedMaskGroup": "LucasBeforePuzzle",
+      "RegionName": "Testing Area before barn"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "Guids": ["077f9206-19e7-4937-994b-cd13a80dabd4"] },
+      "RoomId": "snake-rooms",
+      "AllowedMaskGroup": "KeycardSetup",
+      "RegionName": "Main House snake-key rooms and keycard setup"
+    },
+    {
+      "Chapter": 3,
+      "Match": {
+        "Guids": ["896dd0bb-f3ee-41bf-b4a0-0b28e99da94c"],
+        "ItemId": "LucasCardKey",
+        "SceneContainsAny": ["/leveldesign/itemset/chapter3/mainhouse_west/mainhouse_west.scn"]
+      },
+      "RoomId": "snake-rooms",
+      "AllowedMaskGroup": "KeycardSetup",
+      "RegionName": "Main House snake-key rooms and keycard setup"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["c03_mainhouse2fbedroom", "c03_mainhouse2fkids", "c03_mainhousoutsideterrace2f3"] },
+      "RoomId": "snake-rooms",
+      "AllowedMaskGroup": "KeycardSetup",
+      "RegionName": "Main House snake-key rooms and keycard setup"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["c03_mainhouse2fgrandma"] },
+      "RoomId": "scorpion-rooms",
+      "AllowedMaskGroup": "MainHouseCarry",
+      "AllowedKeys": ["SilhouettePazzlePieceOldHouse", "SerumMaterialB"],
+      "RegionName": "Main House scorpion-key rooms"
+    },
+    {
+      "Chapter": 3,
+      "Match": {
+        "SceneContainsAny": ["c03_rightareab1fstoreroom"],
+        "Guids": [
+          "96da0bd0-1a8b-4c35-bc02-695da693e8d4",
+          "24512acb-965b-462c-941e-375f9d62bd5e",
+          "751cff95-a933-48ad-8ffa-6f96e25f8959"
+        ]
+      },
+      "RoomId": "old-house-after-lantern",
+      "AllowedMaskGroup": "SnakeKeyReward",
+      "RegionName": "Old House cleared / Main House basement police body"
+    },
+    {
+      "Chapter": 3,
+      "Match": {
+        "SceneContainsAny": ["/leveldesign/itemset/chapter3/oldhouse/"],
+        "Guids": ["41a59cb8-7613-4d4b-a530-58aebfe0e1c8"]
+      },
+      "RoomId": "old-house-before-stone-puzzle",
+      "AllowedMaskGroup": "OldHouseBeforeCrow",
+      "RegionName": "Old House Stone Statuette pickup"
+    },
+    {
+      "Chapter": 3,
+      "Match": {
+        "SceneContainsAny": ["/leveldesign/itemset/chapter3/oldhouse/"],
+        "Guids": ["8b940901-8893-4091-a4ac-5a16b3de3a11"]
+      },
+      "RoomId": "old-house-after-crank",
+      "AllowedMaskGroup": "OldHouseAfterCrank",
+      "RegionName": "Old House Crow Key chest"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["c03_oldhouse1fstairs", "c03_oldhouse1faltar", "c03_oldhouse2fbedroom", "c03_oldhouse2fhallway04", "c03_oldhouse2fkidsroom", "c03_oldhouse2fstudy"] },
+      "RoomId": "old-house-after-lantern",
+      "AllowedMaskGroup": "OldHouseAfterLantern",
+      "RegionName": "Old House after Lantern door"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["/leveldesign/itemset/chapter3/greenhouse/", "c03_oldhouse1fstairs", "c03_oldhouse2f", "c03_oldhousecave", "c03_gh"] },
+      "RoomId": "old-house-after-crow",
+      "AllowedMaskGroup": "OldHouseAfterCrow",
+      "RegionName": "Old House after Crow Key door and Green House"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["c03_oldhouse1fbridge02", "c03_oldhouse1fbridgestorag", "c03_oldhouse1fbridgewc"] },
+      "RoomId": "old-house-after-crank",
+      "AllowedMaskGroup": "OldHouseAfterCrank",
+      "RegionName": "Old House after Crank bridges"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["c03_oldhouse1fhole", "c03_oldhouse1funderfloor", "c03_oldhouse1fwallinside"] },
+      "RoomId": "old-house-after-stone-puzzle",
+      "AllowedMaskGroup": "OldHouseAfterStone",
+      "RegionName": "Old House after Stone Statuette shadow puzzle"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["c03_oldhouse1fbridge01", "c03_oldhouse1fentrance", "c03_oldhouse1fhallway", "c03_oldhouse1fhollway", "c03_oldhouse1fkitchen", "c03_oldhouse1fpuzzle", "c03_oldhouse1froom", "c03_oldhouse1fstorage", "c03_oldhouseoutside", "c03_oldhousesaferoom"] },
+      "RoomId": "old-house-before-stone-puzzle",
+      "AllowedMaskGroup": "OldHouseBeforeCrow",
+      "RegionName": "Old House before Stone Statuette shadow puzzle"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["/leveldesign/itemset/chapter3/gardenarea/", "c03_gardenarea", "c03_trailerhouse", "c03_mainhousoutside", "c03_mainhousoutsideterrace"] },
+      "RoomId": "yard",
+      "AllowedMaskGroup": "OldHouseBeforeCrow",
+      "RegionName": "Yard and trailer"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["c03_rightareab1ffreezer", "c03_rightareab1fmorgue"] },
+      "RoomId": "dissection-room",
+      "AllowedMaskGroup": "DissectionRoom",
+      "RegionName": "Main House dissection room route"
+    },
+    {
+      "Chapter": 3,
+      "Match": {
+        "SceneContainsAny": ["/leveldesign/itemset/chapter3/mainhouse_east/", "c03_rightarea"],
+        "SceneExcludesAny": ["c03_rightareab1fstoreroom"]
+      },
+      "RoomId": "main-house-east",
+      "AllowedMaskGroup": "MainHouseEast",
+      "RegionName": "Main House east side and processing area"
+    },
+    {
+      "Chapter": 3,
+      "Match": {
+        "Guids": ["0da28012-ad6a-0da5-1f0a-cacd2c677ed3"],
+        "SceneContainsAny": ["c03_mainhouse1fliving"]
+      },
+      "RoomId": "main-house-clock-reward",
+      "AllowedMaskGroup": "MainHouseAfterGarage",
+      "ExcludedKeys": ["PendulumClock"],
+      "RegionName": "Main House clock-pendulum reward"
+    },
+    {
+      "Chapter": 3,
+      "Match": {
+        "Guids": ["401dbfaa-3469-0702-1c9a-d74a7d185216"],
+        "ItemId": "3CrestKeyA",
+        "SceneContainsAny": ["/leveldesign/itemset/chapter3/mainhouse_west/mainhouse_west.scn"]
+      },
+      "RoomId": "main-house-before-shadow-puzzle",
+      "AllowedMaskGroup": "MainHouseAfterGarage",
+      "RegionName": "Main House after garage before shadow puzzle"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["/leveldesign/itemset/chapter3/mainhouse_hall/", "c03_mainhouse2fbath", "c03_mainhouse2fgrandma", "c03_mainhouse2fhallway", "c03_mainhouse2fplay", "c03_mainhouse2fstoreroom", "c03_mainhousehall", "c03_mainhousestair01"] },
+      "RoomId": "main-house-before-shadow-puzzle",
+      "AllowedMaskGroup": "MainHouseAfterGarage",
+      "RegionName": "Main House after garage before shadow puzzle"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["c03_mainhouse1fgarage.scn"] },
+      "RoomId": "garage",
+      "AllowedKeys": ["EntranceHallKey"],
+      "RegionName": "Garage car fight"
+    },
+    {
+      "Chapter": 3,
+      "Match": {
+        "IsExtra": true,
+        "Comment": "Pantry",
+        "SceneContainsAny": ["c03_mainhouse1fpantry"],
+        "MaxPosY": -0.5
+      },
+      "RoomId": "main-house-before-garage",
+      "AllowedMaskGroup": "MainHouseBeforeHatch",
+      "ExcludedKeys": ["FloorDoorKey"],
+      "RegionName": "Main House crawlspace after hatch"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["/leveldesign/itemset/chapter3/mainhouse_west/", "c03_mainhouse1fgaragehallway", "c03_mainhouse1fhallway", "c03_mainhouse1fldk", "c03_mainhouse1fliving", "c03_mainhouse1fpantry", "c03_mainhouse1fwash"] },
+      "RoomId": "main-house-before-hatch",
+      "AllowedMaskGroup": "MainHouseBeforeHatch",
+      "RegionName": "Main House west side before hatch"
+    },
+    {
+      "Chapter": 3,
+      "Match": { "SceneContainsAny": ["c03_mainhouse1fgarageoutside"] },
+      "RoomId": "main-house-before-garage",
+      "AllowedMaskGroup": "MainHouseBeforeHatch",
+      "ExcludedKeys": ["FloorDoorKey"],
+      "RegionName": "Main House west side before garage"
+    },
+    {
+      "Chapter": 4,
+      "Match": {
+        "SceneExcludesAny": ["past"],
+        "SceneContainsAny": ["c04_shipb1", "c04_shipb2", "c04_shipstairs"]
+      },
+      "Exclude": true
+    },
+    {
+      "Chapter": 4,
+      "Match": {
+        "SceneExcludesAny": ["past"],
+        "SceneContainsAny": ["c04_ship3finfirmary", "c04_ship3fsecurityroom", "c04_ship3fshowerroom"]
+      },
+      "RoomId": "ship-after-corrosive",
+      "AllowedMaskGroup": "ShipAfterCorrosive",
+      "RegionName": "Wrecked Ship after Corrosive access"
+    },
+    {
+      "Chapter": 4,
+      "Match": {
+        "SceneExcludesAny": ["past"],
+        "SceneContainsAny": ["c04_ship1f", "/leveldesign/itemset/chapter4/ship1f/", "c04_ship2f", "/leveldesign/itemset/chapter4/ship2f/", "c04_ship3f", "/leveldesign/itemset/chapter4/ship3f/", "/scenes/chapter/chapter4/c04_shipelevator"]
+      },
+      "RoomId": "ship-after-lug-wrench",
+      "AllowedMaskGroup": "ShipAfterWrench",
+      "RegionName": "Wrecked Ship after Lug Wrench"
+    },
+    {
+      "Chapter": 4,
+      "Match": {
+        "SceneExcludesAny": ["past"],
+        "SceneContainsAny": ["c04_ship4f", "/leveldesign/itemset/chapter4/ship4f/"]
+      },
+      "RoomId": "ship",
+      "AllowedMaskGroup": "ShipBeforeWrench",
+      "RegionName": "Wrecked Ship before elevator hatch"
+    },
+    {
+      "Chapter": 4,
+      "Match": {
+        "SceneExcludesAny": ["/chapter4/lastbattle/"],
+        "SceneContainsAny": ["/environment/scene/chapter4/c04_cottage", "/environment/scene/chapter4/c04_cave", "/leveldesign/itemset/chapter4/saltdome"]
+      },
+      "RoomId": "salt-mine",
+      "AllowedKeys": ["SerumTypeE"],
+      "RegionName": "Swamp and Salt Mine before E-Necrotoxin"
+    }
+  ],
+  "AccessRequirementRules": [
+    {
+      "Match": {
+        "Guids": ["b116eb16-c4c5-4d43-8901-044ec9dccbcf"],
+        "SceneContainsAny": ["/chapter1/c01_corridor01.scn"]
+      },
+      "ExcludedKeys": ["ChainCutter", "HandAxe"]
+    },
+    {
+      "Match": {
+        "Guids": ["0da28012-ad6a-0da5-1f0a-cacd2c677ed3"],
+        "SceneContainsAny": ["c03_mainhouse1fliving"]
+      },
+      "ExcludedKeys": ["FloorDoorKey", "EthanCarKey", "EntranceHallKey", "PendulumClock"]
+    },
+    {
+      "Match": {
+        "Guids": ["896dd0bb-f3ee-41bf-b4a0-0b28e99da94c"],
+        "ItemId": "LucasCardKey",
+        "SceneContainsAny": ["/leveldesign/itemset/chapter3/mainhouse_west/mainhouse_west.scn"]
+      },
+      "ExcludedKeys": ["LucasCardKey", "LucasCardKey2"]
+    }
+  ],
+  "HatchKeySafeTargets": [
+    { "SceneContainsAny": ["c03_mainhouse1fldk", "c03_mainhouse1fhallway", "c03_mainhouse1fgaragehallway"] },
+    {
+      "SceneContainsAny": ["c03_mainhouse1fliving"],
+      "Unless": { "Guids": ["0da28012-ad6a-0da5-1f0a-cacd2c677ed3"] }
+    },
+    {
+      "SceneContainsAny": ["c03_mainhouse1fpantry"],
+      "Unless": { "IsExtra": true, "Comment": "Pantry", "MaxPosY": -0.5 }
+    }
+  ],
+  "ReviewedCarriers": [
+    { "Guid": "401dbfaa-3469-0702-1c9a-d74a7d185216", "Scene": "leveldesign/itemset/chapter3/mainhouse_west/mainhouse_west", "Extra": false, "Comment": "Book" },
+    { "Guid": "0da28012-ad6a-0da5-1f0a-cacd2c677ed3", "Scene": "environment/scene/chapter3/c03_mainhouse1fliving", "Extra": false, "Comment": "Clock reward" },
+    { "Guid": "7a0710fd-6939-02b3-1a5b-229ce8cf7e77", "Scene": "environment/scene/chapter3/c03_mainhousehall", "Extra": false, "Comment": "Pendulum" },
+    { "Guid": "71417782-8c02-4be1-88d2-735fc79e7940", "Scene": "environment/scene/chapter3/c03_mainhouse2fbath", "Extra": false, "Comment": "Bathtub" },
+    { "Guid": "62f86528-44f6-0adf-0a70-bdf505111bb7", "Scene": "environment/scene/chapter3/c03_rightareab1fmorgue", "Extra": false, "Comment": "Incinerator tray" },
+    { "Guid": "41a59cb8-7613-4d4b-a530-58aebfe0e1c8", "Scene": "leveldesign/itemset/chapter3/oldhouse/oldhouse", "Extra": false, "Comment": "Stone statuette" },
+    { "Guid": "a3f59645-063b-41a5-a86a-6e5b8c507a88", "Scene": "environment/scene/chapter3/c03_oldhouse1funderfloor01", "Extra": false, "Comment": "Crank" },
+    { "Guid": "15114d15-56af-468e-ab53-154e305e0ad1", "Scene": "leveldesign/itemset/chapter4/ship4f/ship4f", "Extra": false, "Comment": "Captain's cabin wrench" },
+    { "Guid": "f8cb1cae-ef77-2370-44b2-4d6da9affc26", "Scene": "environment/scene/chapter4/c04_ship4fcabina", "Extra": true, "Position": [61.494, 35.892, 23.791] },
+    { "Guid": "a5b09aa7-83dc-2764-4347-1ed98d4297d2", "Scene": "environment/scene/chapter3/c03_oldhouse2fstudy01", "Extra": true, "Position": [-15.902, 1.857, 78.863] },
+    { "Guid": "f29dd369-30b8-52c6-4d65-3f8ebf01190e", "Scene": "environment/scene/chapter3/c03_gh1flowerroom01", "Extra": true, "Position": [38.607, -2.361, 83.115] },
+    { "Guid": "4415c5c8-4096-9536-4f5e-ddc2cdf657be", "Scene": "environment/scene/chapter3/c03_oldhouse1funderfloor01", "Extra": true, "Position": [2.186, -4.376, 87.344] },
+    { "Guid": "a0151085-587f-ac99-474c-30c12a8ce080", "Scene": "environment/scene/chapter3/c03_oldhouse1fentrance01", "Extra": true, "Position": [-19.923, -1.745, 74.867] },
+    { "Guid": "c3af1930-0d59-a26c-458b-04d7a8ee0f0f", "Scene": "environment/scene/chapter3/c03_mainhousoutsideterrace1f", "Extra": true, "Position": [21.86, 0, 14.738] },
+    { "Guid": "5ed27b77-dc51-d228-4875-66abf42ecfb5", "Scene": "environment/scene/chapter3/c03_rightareab1ffreezer", "Extra": true, "Position": [-0.458, -7.806, 14.908] },
+    { "Guid": "49d012b8-66cf-7c47-440e-6d41c40dd75c", "Scene": "environment/scene/chapter3/c03_mainhousehall", "Extra": true, "Position": [-8.54, 0.4, 1.13] },
+    { "Guid": "d87bf384-39f3-d2ee-41e9-2f2124140a37", "Scene": "environment/scene/chapter3/c03_mainhouse1fpantry", "Extra": true, "Position": [10.2, -1.2, 11.05] }
+  ]
+}

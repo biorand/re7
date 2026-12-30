@@ -1,4 +1,6 @@
-# Auto detect text files and perform LF normalization
 * text=auto
+/src/BioRand.RE7/data/** text=auto eol=lf
 reframework/** linguist-vendored
-/src/Biohazard.BioRand.RE7/_Data/silver_birthday_patches.zip filter=lfs diff=lfs merge=lfs -text
+/src/BioRand.RE7/data/silver_birthday_patches.zip filter=lfs diff=lfs merge=lfs -text
+/src/BioRand.RE7/data/lua/shared/*.lua -text
+/src/BioRand.RE7/data/main_pak_hashes.bin -text
