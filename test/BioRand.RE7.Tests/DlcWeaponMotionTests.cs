@@ -251,7 +251,7 @@ public sealed class DlcWeaponMotionTests {
 
         Assert.Equal(banks, DlcWeaponMotions.BankPaths);
         Assert.All(banks, path => Assert.Contains(path, DlcCampaignWeapons.BaselineAssetPaths));
-        Assert.All(DlcCampaignWeapons.RequiredAssetPaths, path => Assert.Contains(path, DlcCampaignWeapons.BaselineAssetPaths));
+        Assert.All(DlcCampaignWeapons.RequiredAssetPaths.Where(Re7Randomizer.IsBaselineFile), path => Assert.Contains(path, DlcCampaignWeapons.BaselineAssetPaths));
         Assert.All(banks, path => Assert.DoesNotContain(path, DlcCampaignWeapons.RequiredAssetPaths));
 
         var withWeapons = new Re7Randomizer { SetupAssetPaths = DlcCampaignWeapons.BaselineAssetPaths };

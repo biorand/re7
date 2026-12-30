@@ -186,7 +186,7 @@ public class DlcCampaignEnemyTests {
         var exception = Assert.Throws<RandomizerUserException>(() => new DlcEnemyAssetImport(generator).Apply());
 
         Assert.Contains("setup --dlc-enemies", exception.Message);
-        Assert.Contains(DlcEnemies.RequiredAssetPaths[0], exception.Message);
+        Assert.Contains(DlcEnemies.BaselineAssetPaths[0], exception.Message);
     }
 
     [Fact]
@@ -484,7 +484,7 @@ public class DlcCampaignEnemyTests {
 
     private static bool BaselineHoldsEnemyAssets() {
         using var generator = TestGenerator.Create(Configuration(baseGameOnly: false, dlcEnemies: true));
-        return DlcEnemies.RequiredAssetPaths.All(path => generator.TryGetFile(path) != null);
+        return DlcEnemies.BaselineAssetPaths.All(path => generator.TryGetFile(path) != null);
     }
 
     private static RandomizerConfiguration Configuration(bool baseGameOnly, bool dlcEnemies)
