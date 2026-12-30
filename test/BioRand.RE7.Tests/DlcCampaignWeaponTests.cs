@@ -510,7 +510,7 @@ public sealed class DlcCampaignWeaponTests {
         public bool ExportingMod => false;
         public T? GetConfigOption<T>(string key, T? defaultValue = default) => source.GetConfigOption(key, defaultValue);
         public byte[]? GetSupplementFile(string path) => source.GetSupplementFile(path);
-        public byte[]? TryGetFile(string path) => path == DlcCampaignWeapons.RequiredAssetPaths[0] ? null : source.TryGetFile(path);
+        public byte[]? TryGetFile(string path) => path == DlcCampaignWeapons.BaselineAssetPaths[0] ? null : source.TryGetFile(path);
         public void SetFile(string path, byte[] data) => Writes++;
         public void Dispose() { }
     }

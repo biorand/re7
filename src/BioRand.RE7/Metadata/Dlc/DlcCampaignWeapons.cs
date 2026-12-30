@@ -17,7 +17,7 @@ public static class DlcCampaignWeapons {
         .SelectMany(name => System.Text.Encoding.UTF8.GetString(EmbeddedData.GetFile(name))
             .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries))
         .Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.Ordinal)];
-    public static ImmutableArray<string> BaselineAssetPaths { get; } = [.. RequiredAssetPaths.Concat(DlcWeaponMotions.BankPaths)
+    public static ImmutableArray<string> BaselineAssetPaths { get; } = [.. RequiredAssetPaths.Where(Re7Randomizer.IsBaselineFile).Concat(DlcWeaponMotions.BankPaths)
         .Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.Ordinal)];
 
     public static bool Contains(string id) => Sources.Any(w => w.ItemId == id);

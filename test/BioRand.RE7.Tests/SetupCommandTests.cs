@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using IntelOrca.Biohazard.REE.Package;
 using BioRand.RE7.Commands;
 using BioRand.RE7.Metadata;
@@ -16,7 +17,7 @@ public class SetupCommandTests {
         try {
             var builder = new PakFileBuilder();
             var bytes = new byte[] { 5, 6, 7, 8 };
-            var paths = DlcEnemies.RequiredAssetPaths;
+            var paths = DlcEnemies.BaselineAssetPaths;
             foreach (var path in missingAsset ? paths.Skip(1) : paths)
                 builder.AddEntry(path, bytes);
             builder.Save(Path.Combine(root, "re_chunk_000.pak"), CompressionKind.Zstd);
@@ -90,6 +91,15 @@ public class SetupCommandTests {
 
         Assert.Null(output);
         Assert.Equal(["setup", "-i", "game", "-o", "out"], args);
+    }
+
+    [Fact]
+    public void Setup_DlcBaselineHoldsNoAssetsThatSeedsOnlyReference() {
+        string[] paths = [.. DlcCampaignWeapons.BaselineAssetPaths, .. DlcEnemies.BaselineAssetPaths];
+
+        Assert.NotEmpty(DlcEnemies.BaselineAssetPaths);
+        Assert.Contains(DlcWeaponMotions.ChrisBankPath, paths);
+        Assert.DoesNotContain(paths, path => Regex.IsMatch(path, @"\.(tex|mesh|mdf2|mmtr|motlist|bnk|efx)\.\d+"));
     }
 
     [Fact]

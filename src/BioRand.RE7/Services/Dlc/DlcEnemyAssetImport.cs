@@ -5,7 +5,7 @@ namespace BioRand.RE7.Services;
 
 internal sealed class DlcEnemyAssetImport(IReeRandomizerContext context) {
     public void Apply() {
-        var missing = DlcEnemies.RequiredAssetPaths.Where(path => context.TryGetFile(path) == null).ToArray();
+        var missing = DlcEnemies.BaselineAssetPaths.Where(path => context.TryGetFile(path) == null).ToArray();
         if (missing.Length != 0) {
             throw new RandomizerUserException(
                 "DLC campaign enemies require a baseline built with setup --dlc-enemies from an installation containing " +

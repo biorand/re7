@@ -104,7 +104,7 @@ public class Re7RandomizerApp {
 
     private static readonly (string Option, string Content, Func<ImmutableArray<string>> Paths)[] SetupAssetOptions = [
         ("--dlc-weapons", "DLC weapon", () => DlcCampaignWeapons.BaselineAssetPaths),
-        ("--dlc-enemies", "DLC enemy", () => DlcEnemies.RequiredAssetPaths),
+        ("--dlc-enemies", "DLC enemy", () => DlcEnemies.BaselineAssetPaths),
     ];
 
     private static ImmutableArray<string> TakeSetupAssets(ref string[] args) {
