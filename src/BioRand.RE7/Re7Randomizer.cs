@@ -58,10 +58,6 @@ public class Re7Randomizer : IReeRandomizer {
         @"natives/stm/animation/weapon/.*\.motbank\.\d+",
     ];
 
-    // Seeds reference every other DLC file in the player's own DLC PAKs.
-    internal static bool IsBaselineFile(string path)
-        => BaselinePatterns.Any(pattern => Regex.IsMatch(path, pattern, RegexOptions.IgnoreCase));
-
     public Task<RandomizerConfigurationDefinition> GetConfigurationDefinitionAsync(RandomizerOptions options)
         => Task.FromResult(Re7RandomizerConfigurationDefinition.Create());
 

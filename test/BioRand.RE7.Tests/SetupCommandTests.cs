@@ -11,14 +11,15 @@ public class SetupCommandTests {
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void Setup_DlcEnemiesRequiresAndHarvestsEntireManifest(bool missingAsset) {
+    public void Setup_DlcEnemiesRequiresAndHarvestsOnlyTheFilesTheGeneratorReads(bool missingAsset) {
         var root = Path.Combine(Path.GetTempPath(), $"biorand-setup-dlc-enemies-{Guid.NewGuid():N}");
         Directory.CreateDirectory(root);
         try {
             var builder = new PakFileBuilder();
             var bytes = new byte[] { 5, 6, 7, 8 };
             var paths = DlcEnemies.BaselineAssetPaths;
-            foreach (var path in missingAsset ? paths.Skip(1) : paths)
+            var payloadOnly = DlcEnemies.RequiredAssetPaths.Where(path => !DlcBaselineAssets.IsReadByGenerator(path)).ToArray();
+            foreach (var path in (missingAsset ? paths.Skip(1) : paths).Concat(payloadOnly))
                 builder.AddEntry(path, bytes);
             builder.Save(Path.Combine(root, "re_chunk_000.pak"), CompressionKind.Zstd);
             var destination = Path.Combine(root, "output", "baseline.pak");
@@ -32,6 +33,7 @@ public class SetupCommandTests {
                 Assert.Equal(0, result);
                 using var pak = new PakFile(destination);
                 Assert.All(paths, path => Assert.Equal(bytes, pak.GetEntryData(path)));
+                Assert.All(payloadOnly, path => Assert.Null(pak.GetEntryData(path)));
             }
         } finally { Directory.Delete(root, true); }
     }
@@ -39,14 +41,15 @@ public class SetupCommandTests {
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void Setup_DlcWeaponsRequiresAndHarvestsEntireManifest(bool missingAsset) {
+    public void Setup_DlcWeaponsRequiresAndHarvestsOnlyTheFilesTheGeneratorReads(bool missingAsset) {
         var root = Path.Combine(Path.GetTempPath(), $"biorand-setup-dlc-{Guid.NewGuid():N}");
         Directory.CreateDirectory(root);
         try {
             var builder = new PakFileBuilder();
             var bytes = new byte[] { 5, 6, 7, 8 };
             var paths = DlcCampaignWeapons.BaselineAssetPaths;
-            foreach (var path in missingAsset ? paths.Skip(1) : paths)
+            var payloadOnly = DlcCampaignWeapons.RequiredAssetPaths.Where(path => !DlcBaselineAssets.IsReadByGenerator(path)).ToArray();
+            foreach (var path in (missingAsset ? paths.Skip(1) : paths).Concat(payloadOnly))
                 builder.AddEntry(path, bytes);
             builder.Save(Path.Combine(root, "re_chunk_000.pak"), CompressionKind.Zstd);
             var destination = Path.Combine(root, "output", "baseline.pak");
@@ -58,8 +61,21 @@ public class SetupCommandTests {
                 Assert.Equal(0, result);
                 using var pak = new PakFile(destination);
                 Assert.All(paths, path => Assert.Equal(bytes, pak.GetEntryData(path)));
+                Assert.All(payloadOnly, path => Assert.Null(pak.GetEntryData(path)));
             }
         } finally { Directory.Delete(root, true); }
+    }
+
+    [Theory]
+    [InlineData("natives/stm/ch9/character/enemy/em7700/em7700.mesh.220128762", false)]
+    [InlineData("natives/stm/streaming/ch9/character/player/pl9000/pl9010/pl9010_atlas_albm.tex.35", false)]
+    [InlineData("natives/stm/ch9/animation/enemy/em7700/motlist/em7700basic.motlist.524", false)]
+    [InlineData("natives/stm/sound/wwise/ch9_em7700.bnk.2.stm", false)]
+    [InlineData("natives/stm/ch9/prefab/weapon/wp1700_hatchet/item/wp1700_hatchet_item.pfb.17", true)]
+    [InlineData("natives/stm/ch8/leveldesign/vr/ch8vrsettingdata.user.2", true)]
+    [InlineData("natives/stm/ch9/animation/player/pl9000/motbank/pl9000.motbank.3", true)]
+    public void DlcBaseline_KeepsOnlyFileTypesTheGeneratorReads(string path, bool kept) {
+        Assert.Equal(kept, DlcBaselineAssets.IsReadByGenerator(path));
     }
 
     [Fact]

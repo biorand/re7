@@ -132,7 +132,7 @@ internal static class DlcEnemies {
         .Distinct(StringComparer.OrdinalIgnoreCase)
         .Order(StringComparer.Ordinal)];
 
-    public static ImmutableArray<string> BaselineAssetPaths { get; } = [.. RequiredAssetPaths.Where(Re7Randomizer.IsBaselineFile)];
+    public static ImmutableArray<string> BaselineAssetPaths { get; } = DlcBaselineAssets.Of(RequiredAssetPaths);
 
     public static ImmutableArray<DlcEnemyDefinition> Selectable { get; } = [.. All.Where(enemy => enemy.IsSelectable)];
 
