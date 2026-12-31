@@ -324,7 +324,7 @@ public sealed class DlcWeaponMotionTests {
 
         var error = Assert.Throws<RandomizerUserException>(() => Apply(generator));
 
-        Assert.Contains("setup --dlc-weapons", error.Message);
+        Assert.Contains(DlcBaselineAssets.SetupRequirement, error.Message);
         Assert.Contains(missing, error.Message);
         Assert.Empty(generator.GetOutputFilesSnapshot());
     }

@@ -34,5 +34,5 @@ internal class DlcWeaponMotionModifier(IReeRandomizerContext context) : Modifier
 
     private ReadOnlyMemory<byte> ReadBank(string path)
         => context.TryGetFile(path) ?? throw new RandomizerUserException(
-            $"DLC campaign weapons require an updated baseline built with setup --dlc-weapons from an installation containing Not a Hero and End of Zoe. Missing: {path}");
+            $"DLC campaign weapons require {DlcBaselineAssets.SetupRequirement}. Missing: {path}");
 }

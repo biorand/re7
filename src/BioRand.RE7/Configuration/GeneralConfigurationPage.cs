@@ -162,7 +162,7 @@ internal static class GeneralConfigurationPage {
             Id = DlcCampaignWeapons.ConfigKey,
             Label = "Experimental DLC Campaign Weapons",
             Description = "Include Tactical Knife, Samurai Edge, Thor's Hammer, Joe's M21, Spirit Blade, all three AMG gauntlets, Not a Hero grenades, and End of Zoe throwing knives, spears and Stake Bombs in the campaign. " +
-                "Requires Base Game Only disabled, Allow DLC Items, and a baseline prepared with setup --dlc-weapons. Save/load and player transitions remain experimental.",
+                "Requires Base Game Only disabled, Allow DLC Items, and a baseline built by setup from an installation with Not a Hero and End of Zoe. Save/load and player transitions remain experimental.",
             Type = "switch",
             Default = false
         });

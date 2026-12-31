@@ -11,58 +11,30 @@ public class SetupCommandTests {
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void Setup_DlcEnemiesRequiresAndHarvestsOnlyTheFilesTheGeneratorReads(bool missingAsset) {
-        var root = Path.Combine(Path.GetTempPath(), $"biorand-setup-dlc-enemies-{Guid.NewGuid():N}");
-        Directory.CreateDirectory(root);
-        try {
-            var builder = new PakFileBuilder();
-            var bytes = new byte[] { 5, 6, 7, 8 };
-            var paths = DlcEnemies.BaselineAssetPaths;
-            var payloadOnly = DlcEnemies.RequiredAssetPaths.Where(path => !DlcBaselineAssets.IsReadByGenerator(path)).ToArray();
-            foreach (var path in (missingAsset ? paths.Skip(1) : paths).Concat(payloadOnly))
-                builder.AddEntry(path, bytes);
-            builder.Save(Path.Combine(root, "re_chunk_000.pak"), CompressionKind.Zstd);
-            var destination = Path.Combine(root, "output", "baseline.pak");
-            var error = new StringWriter();
-            var result = new Re7RandomizerApp().Run(["setup", "-i", root, "-o", destination, "--dlc-enemies"], error);
-            if (missingAsset) {
-                Assert.NotEqual(0, result);
-                Assert.False(File.Exists(destination));
-                Assert.Contains("DLC enemy setup requires", error.ToString());
-            } else {
-                Assert.Equal(0, result);
-                using var pak = new PakFile(destination);
-                Assert.All(paths, path => Assert.Equal(bytes, pak.GetEntryData(path)));
-                Assert.All(payloadOnly, path => Assert.Null(pak.GetEntryData(path)));
-            }
-        } finally { Directory.Delete(root, true); }
-    }
-
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void Setup_DlcWeaponsRequiresAndHarvestsOnlyTheFilesTheGeneratorReads(bool missingAsset) {
+    public void Setup_AlwaysHarvestsTheDlcFilesTheGeneratorReads(bool dlcInstalled) {
         var root = Path.Combine(Path.GetTempPath(), $"biorand-setup-dlc-{Guid.NewGuid():N}");
         Directory.CreateDirectory(root);
         try {
             var builder = new PakFileBuilder();
             var bytes = new byte[] { 5, 6, 7, 8 };
-            var paths = DlcCampaignWeapons.BaselineAssetPaths;
-            var payloadOnly = DlcCampaignWeapons.RequiredAssetPaths.Where(path => !DlcBaselineAssets.IsReadByGenerator(path)).ToArray();
-            foreach (var path in (missingAsset ? paths.Skip(1) : paths).Concat(payloadOnly))
-                builder.AddEntry(path, bytes);
+            builder.AddEntry(RandomizerTestPaths.EthanInventoryPath, bytes);
+            var paths = DlcBaselineAssets.SetupPaths;
+            var payloadOnly = DlcEnemies.RequiredAssetPaths.Concat(DlcCampaignWeapons.RequiredAssetPaths)
+                .Where(path => !DlcBaselineAssets.IsReadByGenerator(path)).Distinct().ToArray();
+            if (dlcInstalled) {
+                foreach (var path in paths.Concat(payloadOnly))
+                    builder.AddEntry(path, bytes);
+            }
             builder.Save(Path.Combine(root, "re_chunk_000.pak"), CompressionKind.Zstd);
             var destination = Path.Combine(root, "output", "baseline.pak");
-            var result = new Re7RandomizerApp().Run(["setup", "-i", root, "-o", destination, "--dlc-weapons"]);
-            if (missingAsset) {
-                Assert.NotEqual(0, result);
-                Assert.False(File.Exists(destination));
-            } else {
-                Assert.Equal(0, result);
-                using var pak = new PakFile(destination);
+            var result = new Re7RandomizerApp().Run(["setup", "-i", root, "-o", destination]);
+
+            Assert.Equal(0, result);
+            using var pak = new PakFile(destination);
+            Assert.Equal(bytes, pak.GetEntryData(RandomizerTestPaths.EthanInventoryPath));
+            Assert.All(payloadOnly, path => Assert.Null(pak.GetEntryData(path)));
+            if (dlcInstalled)
                 Assert.All(paths, path => Assert.Equal(bytes, pak.GetEntryData(path)));
-                Assert.All(payloadOnly, path => Assert.Null(pak.GetEntryData(path)));
-            }
         } finally { Directory.Delete(root, true); }
     }
 

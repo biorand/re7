@@ -73,7 +73,7 @@ internal static class EnemiesConfigurationPage {
             Label = "Experimental DLC Campaign Enemies",
             Description = "Let Not a Hero and End of Zoe enemies replace campaign Molded, for Ethan, Mia and Clancy. " +
                 "They only take ordinary Molded slots, never bosses or scripted encounters. Experimental: requires RE Framework, " +
-                "Base Game Only disabled, the Not a Hero and End of Zoe DLC, and a baseline prepared with setup --dlc-enemies.",
+                "Base Game Only disabled, the Not a Hero and End of Zoe DLC, and a baseline built by setup from an installation with that DLC.",
             Type = "switch",
             Default = false
         });

@@ -24,11 +24,7 @@ public class Re7RandomizerApp {
         }
 
         var fastTest = TakeFastTest(ref args);
-        var setupAssets = TakeSetupAssets(ref args);
-        if (FindMissingSetupAsset(args, setupAssets) is { } missing) {
-            error.WriteLine($"Error: {missing}");
-            return 1;
-        }
+        var setupAssets = args is [SetupCommand.Name, ..] ? DlcBaselineAssets.SetupPaths : [];
 
         if (Prepare(ref args, out var output, RandomSeedSource, log) is { } message) {
             error.WriteLine($"Error: {message}");
@@ -100,35 +96,6 @@ public class Re7RandomizerApp {
 
         args = [.. args.Where(arg => arg != FastTestPreset.Flag)];
         return true;
-    }
-
-    private static readonly (string Option, string Content, Func<ImmutableArray<string>> Paths)[] SetupAssetOptions = [
-        ("--dlc-weapons", "DLC weapon", () => DlcCampaignWeapons.BaselineAssetPaths),
-        ("--dlc-enemies", "DLC enemy", () => DlcEnemies.BaselineAssetPaths),
-    ];
-
-    private static ImmutableArray<string> TakeSetupAssets(ref string[] args) {
-        if (args.Length == 0 || args[0] != "setup")
-            return [];
-
-        var given = args;
-        var chosen = SetupAssetOptions.Where(option => given.Contains(option.Option)).ToArray();
-        args = [.. args.Where(arg => chosen.All(option => option.Option != arg))];
-        return [.. chosen.SelectMany(option => option.Paths()).Distinct(StringComparer.OrdinalIgnoreCase)];
-    }
-
-    private static string? FindMissingSetupAsset(string[] args, ImmutableArray<string> assets) {
-        var inputPath = FindOption(args, "-i", "--input")?.Value;
-        if (assets.IsEmpty || inputPath == null || !Directory.Exists(inputPath))
-            return null;
-
-        using var pak = new RePakCollection(inputPath);
-        var missing = assets.FirstOrDefault(path => pak.GetEntryData(path) == null);
-        if (missing == null)
-            return null;
-
-        var content = SetupAssetOptions.First(option => option.Paths().Contains(missing, StringComparer.OrdinalIgnoreCase)).Content;
-        return $"{content} setup requires installed Not a Hero and End of Zoe resources. Missing: {missing}";
     }
 
     internal static string? Prepare(
