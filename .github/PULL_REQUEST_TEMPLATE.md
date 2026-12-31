@@ -15,6 +15,6 @@ Mention any softlock, progression, enemy, boss, chapter, inventory, recipe, or R
 ## Data And Assets
 
 - [ ] No full vanilla game PAKs or install dumps are included.
-- [ ] Generated files or `_Data` changes are intentional and explained.
+- [ ] Generated files or `data` changes are intentional and explained.
 - [ ] Submodule changes are intentional and explained.
 

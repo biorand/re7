@@ -23,8 +23,8 @@ foreach (var inputPath in new[] { args[1], args[3] }) {
     }
 }
 
-var repo = RszRepositorySerializer.Default.FromJson(Ungzip("src/Biohazard.BioRand.RE7/_Data/rszre7rt.json.gz"));
-var paths = Encoding.UTF8.GetString(Ungzip("src/Biohazard.BioRand.RE7/_Data/pakcontentsrt.txt.gz"))
+var repo = RszRepositorySerializer.Default.FromJson(Ungzip("src/BioRand.RE7/data/rszre7rt.json.gz"));
+var paths = Encoding.UTF8.GetString(Ungzip("src/BioRand.RE7/data/pakcontentsrt.txt.gz"))
     .Split('\n').Select(x => x.Trim()).Where(x => x.Length != 0).Order(StringComparer.Ordinal);
 using var scenes = new PakFile(args[1]);
 using var resources = new PakFile(args[3]);
@@ -65,8 +65,7 @@ void Walk(IRszSceneNode node, string scenePath, string objectPath) {
 void ReadController(RszGameObject go, RszObjectNode fsm, string scenePath, string objectPath) {
     var resourcePath = AssetPath(((RszResourceNode)fsm["Resource"]).Value!, ".16");
     var graph = new HfsmFile(Required(resources, resourcePath));
-    // This catalog intentionally excludes nested graphs/parallel cores: every emitted
-    // state is an immediate child of the only root in an ordinary via.fsm.Fsm.
+    // Catalog only covers flat via.fsm.Fsm graphs without nested parallel cores.
     if (graph.StateEntries.Count(s => s.ParentIndex < 0) != 1 || graph.StateEntries.Any(s => s.Depth > 1))
         throw new InvalidDataException($"Cannot assign root core 0 to non-flat graph {resourcePath}.");
     var root = graph.StateEntries.Single(s => s.ParentIndex < 0);
