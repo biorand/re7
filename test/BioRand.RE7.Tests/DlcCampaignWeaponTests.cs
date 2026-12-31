@@ -193,7 +193,7 @@ public sealed class DlcCampaignWeaponTests {
         randomizer.Input.Configuration[DlcCampaignWeapons.ConfigKey] = true;
         using var missing = new MissingAssetContext(randomizer);
         var exception = Assert.Throws<RandomizerUserException>(() => new DlcCampaignWeaponImport(missing).Apply());
-        Assert.Contains("setup --dlc-weapons", exception.Message);
+        Assert.Contains(DlcBaselineAssets.SetupRequirement, exception.Message);
         Assert.Equal(0, missing.Writes);
     }
 

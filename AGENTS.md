@@ -18,7 +18,7 @@ RE7 randomizer (Steam RT/DX12) on `IntelOrca.Biohazard.BioRand.REE`. Copy struct
 - Build: `dotnet build biorand-re7.sln` (0 warnings).
 - Test: `dotnet test test/BioRand.RE7.Tests --filter "Category!=RequiresPak"`. PAK tests read `BIORAND_RE7_TEST_PAK`.
 - Lua: `lua test/lua/run.lua`.
-- Baseline: `biorand-re7 setup -i <game dir> -o <pak> [--dlc-weapons] [--dlc-enemies]`.
+- Baseline: `biorand-re7 setup -i <game dir> -o <pak>`, from a vanilla install with all DLC; one baseline serves every profile.
 - Seed: `dotnet run --project src/biorand-re7 -- generate -s <seed> -o <out> [--fast-test]`.
 
 ## Game hazards
