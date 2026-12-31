@@ -36,11 +36,9 @@ jobs:
       - name: Run offline architecture, hygiene, and unit tests
         run: dotnet test test/BioRand.RE7.Tests/BioRand.RE7.Tests.csproj -c Debug --no-build --nologo --filter "Category!=RequiresPak"
 
-  # Players run the CLI on Windows, where file deletion and path rules differ from Linux.
   windows-offline-tests:
     runs-on: windows-latest
     steps:
-      # The data files are embedded byte for byte, so they keep the line endings the repository holds.
       - name: Check out with LF line endings
         run: git config --global core.autocrlf input
       - uses: actions/checkout@v7
@@ -54,51 +52,3 @@ jobs:
         run: dotnet build biorand-re7.sln -c Debug --nologo
       - name: Run offline architecture, hygiene, and unit tests
         run: dotnet test test/BioRand.RE7.Tests/BioRand.RE7.Tests.csproj -c Debug --no-build --nologo --filter "Category!=RequiresPak"
-
-  # Tests tagged RequiresPak read the baseline PAK, which is not in the repository.
-  pak-tests:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        configuration: [Debug, Release]
-    env:
-      BIORAND_RE7_TEST_PAK_URL: ${{ secrets.BIORAND_RE7_TEST_PAK_URL }}
-      BIORAND_RE7_TEST_PAK_SHA256: ${{ secrets.BIORAND_RE7_TEST_PAK_SHA256 }}
-    steps:
-      - name: Require full validation for release candidates
-        if: github.event_name != 'pull_request'
-        run: |
-          if [ -z "$BIORAND_RE7_TEST_PAK_URL" ] || [ -z "$BIORAND_RE7_TEST_PAK_SHA256" ]; then
-            echo "::error::Release validation requires the baseline PAK URL and SHA256 secrets."
-            exit 1
-          fi
-      - name: Note missing baseline PAK
-        if: env.BIORAND_RE7_TEST_PAK_URL == ''
-        run: echo "::notice::BIORAND_RE7_TEST_PAK_URL is not configured; pak-dependent tests are skipped."
-      - uses: actions/checkout@v7
-        if: env.BIORAND_RE7_TEST_PAK_URL != ''
-        with:
-          submodules: false
-          lfs: true
-      - uses: actions/setup-dotnet@v6
-        if: env.BIORAND_RE7_TEST_PAK_URL != ''
-        with:
-          dotnet-version: 10.0.x
-      - name: Download baseline PAK
-        if: env.BIORAND_RE7_TEST_PAK_URL != ''
-        run: |
-          set -euo pipefail
-          mkdir -p "$HOME/.biorand"
-          pak_path="$HOME/.biorand/biorand-re7.pak"
-          curl --fail --location --retry 3 --retry-delay 5 --output "$pak_path" "$BIORAND_RE7_TEST_PAK_URL"
-          if [ -n "$BIORAND_RE7_TEST_PAK_SHA256" ]; then
-            echo "$BIORAND_RE7_TEST_PAK_SHA256  $pak_path" | sha256sum --check --strict
-          fi
-          echo "BIORAND_RE7_TEST_PAK=$pak_path" >> "$GITHUB_ENV"
-      - name: Build
-        if: env.BIORAND_RE7_TEST_PAK_URL != ''
-        run: dotnet build biorand-re7.sln -c ${{ matrix.configuration }} --nologo
-      - name: Run all tests
-        if: env.BIORAND_RE7_TEST_PAK_URL != ''
-        run: dotnet test test/BioRand.RE7.Tests/BioRand.RE7.Tests.csproj -c ${{ matrix.configuration }} --no-build --nologo

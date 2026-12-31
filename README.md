@@ -93,7 +93,7 @@ lua5.4 test/lua/run.lua
 
 CI runs these with Lua 5.4.
 
-CI runs the Lua tests, builds Debug and Release, and runs the tests that do not need game data. A Windows job builds Debug and runs those tests too. Another job runs every test in both configurations when the baseline PAK is configured. Pushes to `master` and manually triggered release checks require `BIORAND_RE7_TEST_PAK_URL` and `BIORAND_RE7_TEST_PAK_SHA256`; a run without PAK-backed tests is not release validation. Fork pull requests run only the tests that do not need game data.
+CI runs the Lua tests, builds Debug and Release, and runs the tests that do not need game data, on Linux and on Windows. Like RE8 and RE9, it never downloads a baseline PAK; run the PAK-backed tests locally against your own `biorand-re7.pak` before you merge.
 
 The CLI's `generate -o` destination includes its runtime files: `.pak` writes the shared asset PAK and scripts/config beside the PAK, a directory receives the loose game files and runtime, and `.zip` writes the Fluffy archive. Every archive and spoiler of the seed is also written to the working directory, with the logs. `generate` uses the embedded default profile (`data/default-profile.json`) when `-c <profile.json>` is omitted, and reads `~/.biorand/biorand-re7.pak` when `-i` is omitted. `setup` extracts the baseline required for generation.
 
