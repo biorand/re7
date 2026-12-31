@@ -12,8 +12,8 @@
         </UseReeutilsProjectReference>
     </PropertyGroup>
     <ItemGroup>
-        <PackageReference Include="IntelOrca.Biohazard.BioRand.Common" Version="1.6.5" />
-        <PackageReference Include="IntelOrca.Biohazard.BioRand.REE" Version="1.6.4" />
+        <PackageReference Include="IntelOrca.Biohazard.BioRand.Common" Version="1.7.0" />
+        <PackageReference Include="IntelOrca.Biohazard.BioRand.REE" Version="1.7.0" />
         <PackageReference Include="IntelOrca.Biohazard.REE" Version="1.7.0"
                           Condition="'$(UseReeutilsProjectReference)' != 'true'" />
         <PackageReference Include="RectangleBinPacking" Version="1.0.2" />
