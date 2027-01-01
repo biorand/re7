@@ -19,7 +19,8 @@ internal class Program {
             config.Settings.ApplicationVersion = GetVersion();
             config.AddCommand<AgentCommand>("agent")
                 .WithDescription("Runs a remote generator agent for generating randos")
-                .WithExample("agent", "localhost:8080", "-k", "nCF6UaetQJJ053QLwhXqUGR68U85Rcia", "-i", "input.pak");
+                .WithExample("agent", "http://localhost:8080", "--client-id", "<id>", "--client-secret", "<secret>",
+                    "-i", "input.pak");
             config.AddCommand<GenerateCommand>("generate")
                 .WithDescription("Generates a new rando")
                 .WithExample("generate", "-o", "re_chunk_000.pak.patch_001.pak", "--seed", "35825", "--config",
